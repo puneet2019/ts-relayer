@@ -53,7 +53,11 @@ import {
   ConsensusState as TendermintConsensusState,
   Header as TendermintHeader,
 } from "cosmjs-types/ibc/lightclients/tendermint/v1/tendermint";
-import { Commit, Header, SignedHeader } from "cosmjs-types/tendermint/types/types";
+import {
+  Commit,
+  Header,
+  SignedHeader,
+} from "cosmjs-types/tendermint/types/types";
 import { ValidatorSet } from "cosmjs-types/tendermint/types/validator";
 
 import { Logger, NoopLogger } from "./logger";

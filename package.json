@@ -32,7 +32,7 @@
     "proto": "./scripts/proto/get-proto.sh && ./scripts/proto/define-proto.sh && npm run fix"
   },
   "engines": {
-    "node": ">=24"
+    "node": ">=26.15.1"
   },
   "publishConfig": {
     "access": "public",

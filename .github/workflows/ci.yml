@@ -6,15 +6,15 @@ on:
 
 jobs:
   build-test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: '24'
+          node-version: '26.15.1'
           cache: 'npm'
 
       - name: Install dependencies
@@ -29,5 +29,7 @@ jobs:
       - name: Prettier
         run: npm run test:prettier
 
-      - name: Unit tests
-        run: npm run test:unit
+      # Unit tests (npm run test:unit) are not run here. They need local
+      # gaia/osmosis/wasmd chains started by scripts/*/start.sh from the
+      # confio/{gaia,osmosis,wasm}-ci images, which are no longer
+      # published on Docker Hub. Re-enable once replacement images exist.
